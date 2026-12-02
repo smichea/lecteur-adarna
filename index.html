@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#223e37"><title>Ibong Adarna · Modyul 12</title>
+<link rel="stylesheet" href="reader.css">
+<header><div class="mast"><a class="brand" href="#page=28" lang="tl">Ibong Adarna</a><div><label for="language" id="langLabel">Traduction</label> <select id="language"><option value="fr">Français</option><option value="en">English</option></select></div></div></header>
+<main>
+<div class="intro"><div class="eyeline" lang="tl">Filipino 1 <span> / </span> Modyul 12</div><h1 lang="tl">Mga Bagong Pakikipagsapalaran</h1><p id="subtitle">De nouvelles aventures</p></div>
+<nav class="tabs" aria-label="Navigation"><button id="readTab">Lecture</button><button id="workTab">Exercices</button><button id="infoTab">Sources et conventions</button></nav>
+<section id="navigator"><div class="paging"><button id="prev" aria-label="Page précédente">←</button><label id="pgLabel" for="page">Page</label><select id="page"></select><button id="next" aria-label="Page suivante">→</button></div><a id="facsimile" target="_blank" rel="noopener">Fac-similé ↗</a></section>
+<div id="readerControls"><label><input type="checkbox" id="parallel"> <span id="parallelLabel">Afficher la traduction</span></label><label><input type="checkbox" id="script"> <span id="scriptLabel">Afficher le baybayin</span></label></div>
+<section id="content" aria-busy="true"><p>Chargement du module…</p></section>
+<footer><span>Department of Education · Bureau of Secondary Education</span><a href="https://github.com/smichea/lecteur-adarna">GitHub ↗</a></footer>
+</main>
+<div id="tooltip" role="tooltip" hidden></div>
+<dialog id="card" aria-labelledby="wordTitle"><div class="dialoghead"><div><span class="eyeline" id="ref"></span><h2 id="wordTitle"></h2></div><button id="close" aria-label="Fermer">×</button></div><div id="wordBody"></div></dialog>
+<script src="reader.js" type="module"></script>
+</html>
