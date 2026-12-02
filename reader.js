@@ -26,7 +26,33 @@ const state = stored('answers', {});
 let data, words, page, tab, activeWord;
 const verses = new Map();
 const questionPages = [];
-const record = (id, value) => {state[id]=value;save('answers',state);};
+function record(id,value) {
+  state[id]=value;
+  save('answers',state);
+  updateScore();
+}
+function updateScore() {
+  const score=$('score');
+  if(!score)return;
+  const initial=page<10;
+  const items=data.exercises.filter(e=>initial?e.p<=9:e.p>=44);
+  let graded=0,correct=0;
+  for(const e of items){
+    const s=state[e.id];
+    if(!s?.checked)continue;
+    if(e.choices){
+      graded++;
+      if([].concat(e.key).includes(s.choice))correct++;
+    }else if(s.self!=null){
+      graded++;
+      if(s.self)correct++;
+    }
+  }
+  score.textContent=t('Bilan de l’évaluation','Assessment progress')+' · '+graded+'/'+items.length+' '+t('réponses corrigées','answers marked')+' · '+correct+' '+t('point(s)','point(s)');
+  if(initial && graded===items.length)score.textContent+=correct>=38
+    ?t(' · Le module propose de passer au module 13.',' · The module suggests continuing to module 13.')
+    :t(' · Le module propose de poursuivre les trois leçons.',' · The module suggests working through the three lessons.');
+}
 function chapter(n) {return chapters.filter(a=>a[0]<=n).at(-1)[1+lang];}
 function route() {
   const hash=new URLSearchParams(location.hash.slice(1));
@@ -169,6 +195,14 @@ function exercise(e){
       keys.forEach(k=>feedback.append(node('p',e.choices[k]+' · '+e.ct[k][lang])));
     }else{
       feedback.append(node('strong',t('Réponse proposée','Model answer')),node('p',e.answer),node('p',e.at[lang]));
+      if(page<=9||page>=44){
+        const group=node('div',null,'selfmark');
+        for(const [ok,label] of [[true,t('Ma réponse convient','My answer matches')],[false,t('À retravailler','Needs work')]]){
+          const btn=action(label,()=>{record(e.id,{...state[e.id],self:ok,checked:true});show();});
+          btn.setAttribute('aria-pressed',String(s.self===ok));group.append(btn);
+        }
+        feedback.append(group);
+      }
     }
     if(e.why)feedback.append(node('p',e.why[lang]));
     if(e.note)feedback.append(node('p',lang?e.en:e.note));
@@ -194,6 +228,9 @@ function renderExercises(parent){
   if(!items.length){
     parent.append(node('p',t('Aucun exercice sur cette page.','There are no exercises on this page.')));
     const near=questionPages.find(n=>n>page)||questionPages.at(-1);parent.append(action(t('Exercices · p. ','Exercises · p. ')+near,()=>go(near,'exercises')));return;
+  }
+  if(page<=9||page>=44){
+    const score=node('p',null,'apparatus');score.id='score';score.setAttribute('aria-live','polite');parent.append(score);updateScore();
   }
   items.forEach(e=>parent.append(exercise(e)));
 }
